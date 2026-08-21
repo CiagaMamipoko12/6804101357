@@ -9,7 +9,7 @@
       <q-input
         filled
         v-model="name"
-        label="Your name *"
+        label="Your name (ชื่อ-สกุล) *"
         hint="Name and surname"
         lazy-rules
         :rules="[val => !!val || 'Please enter your name']"
@@ -19,7 +19,7 @@
         filled
         type="number"
         v-model="age"
-        label="Your age *"
+        label="Your age (อายุ) *"
         lazy-rules
         :rules="[
           val => (val !== null && val !== '') || 'Please enter your age',
