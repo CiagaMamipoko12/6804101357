@@ -22,22 +22,15 @@
         label="Your age *"
         lazy-rules
         :rules="[
-          val => val !== null && val !== '' || 'Please enter your age',
+          val => (val !== null && val !== '') || 'Please enter your age',
           val => val > 0 || 'Please enter a valid age'
         ]"
       />
 
-      <q-toggle
-        v-model="accept"
-        label="I accept the license and terms"
-      />
+      <q-toggle v-model="accept" label="I accept the license and terms" />
 
       <div>
-        <q-btn
-          label="SUBMIT"
-          type="submit"
-          color="primary"
-        />
+        <q-btn label="SUBMIT" type="submit" color="primary" />
 
         <q-btn
           label="RESET"
@@ -56,24 +49,22 @@ import { ref } from 'vue'
 import { useQuasar } from 'quasar'
 
 const $q = useQuasar()
-
 const name = ref('')
 const age = ref(null)
 const accept = ref(false)
 
 function onSubmit() {
-  if (!accept.value) {
+  if (accept.value !== true) {
     $q.notify({
-      color: 'negative',
-      message: 'Please accept the license and terms'
+      type: 'negative',
+      message: 'You need to accept the license and terms first'
     })
-    return
+  } else {
+    $q.notify({
+      type: 'positive',
+      message: 'Submitted successfully'
+    })
   }
-
-  $q.notify({
-    color: 'positive',
-    message: 'Form submitted successfully!'
-  })
 }
 
 function onReset() {
