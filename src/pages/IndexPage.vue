@@ -1,23 +1,84 @@
 <template>
-  <q-page class="flex flex-center">
-    <div class="column items-center">
-      <img
-        alt="Quasar logo"
-        src="~@/assets/quasar-logo-vertical.svg"
-        style="width: 200px; height: 200px"
+  <q-page class="q-pa-md">
+    <q-form
+      class="q-gutter-md"
+      style="max-width: 600px; margin: auto"
+      @submit="onSubmit"
+      @reset="onReset"
+    >
+      <q-input
+        filled
+        v-model="name"
+        label="Your name *"
+        hint="Name and surname"
+        lazy-rules
+        :rules="[val => !!val || 'Please enter your name']"
       />
 
-      <q-btn
-        class="q-mt-md"
-        color="primary"
-        to="/second"
-        label="Go to Second Page"
-        no-caps
+      <q-input
+        filled
+        type="number"
+        v-model="age"
+        label="Your age *"
+        lazy-rules
+        :rules="[
+          val => val !== null && val !== '' || 'Please enter your age',
+          val => val > 0 || 'Please enter a valid age'
+        ]"
       />
-    </div>
+
+      <q-toggle
+        v-model="accept"
+        label="I accept the license and terms"
+      />
+
+      <div>
+        <q-btn
+          label="SUBMIT"
+          type="submit"
+          color="primary"
+        />
+
+        <q-btn
+          label="RESET"
+          type="reset"
+          color="primary"
+          flat
+          class="q-ml-sm"
+        />
+      </div>
+    </q-form>
   </q-page>
 </template>
 
 <script setup>
-//
+import { ref } from 'vue'
+import { useQuasar } from 'quasar'
+
+const $q = useQuasar()
+
+const name = ref('')
+const age = ref(null)
+const accept = ref(false)
+
+function onSubmit() {
+  if (!accept.value) {
+    $q.notify({
+      color: 'negative',
+      message: 'Please accept the license and terms'
+    })
+    return
+  }
+
+  $q.notify({
+    color: 'positive',
+    message: 'Form submitted successfully!'
+  })
+}
+
+function onReset() {
+  name.value = ''
+  age.value = null
+  accept.value = false
+}
 </script>
